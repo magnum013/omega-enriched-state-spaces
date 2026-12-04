@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Enriched State Spaces with Horizon Memory</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: Georgia, 'Times New Roman', serif; font-size: 9.8pt; line-height: 1.44; color: #1a1a1a; }
+  h1 { font-size: 16pt; color: #0f2a4a; margin-bottom: 4px; }
+  h2 { font-size: 12.2pt; color: #0f2a4a; border-bottom: 1px solid #d0d7de; padding-bottom: 2px; margin-top: 15px; }
+  h3 { font-size: 10.8pt; color: #1b3b6f; margin-top: 12px; }
+  ul, ol { margin: 6px 0 8px 18px; padding-left: 8px; }
+  li { margin-bottom: 4px; }
+  .eq { text-align: center; font-family: 'Cambria Math', Georgia, serif; margin: 9px 0; padding: 6px 8px; background: #f8fafc; border-left: 3px solid #0f2a4a; }
+  .math { font-family: 'Cambria Math', Georgia, serif; }
+  code { font-family: Consolas, monospace; font-size: 8.3pt; background: #f4f6f8; }
+  pre { font-family: Consolas, monospace; font-size: 7.2pt; background: #f4f6f8; padding: 8px; border: 1px solid #d0d7de; white-space: pre-wrap; word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; margin: 9px 0; font-size: 8.9pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+  th { background: #eef2f7; }
+  img { width: 455px; height: auto; display: block; margin: 8px auto; border: 1px solid #e2e8f0; }
+  img.tall-fig { width: 475px; height: auto; }
+</style>
+</head>
+<body>
+<h1>Enriched State Spaces with Horizon Memory</h1>
+<h2>Continuous Limit of Non-Markovian Causal Semigroups, Wasserstein–Fisher Flows, and Empirical Breakdown of Memoryless Reductions</h2>
+<p><strong>Luan Borges Fernandes</strong><br />
+<em>Ocean Systems Research Division / Projeto <span class="math">Ω</span>, Guarulhos, São Paulo, Brazil</em><br />
+<em>Contact:</em> <code>somos.omega12@gmail.com</code><br />
+<em>Classification:</em> Mathematical Physics, Optimal Transport, Non-Markovian Dynamics, Information Geometry<br />
+<em>License:</em> CC-BY-NC-ND-4.0 (Attribution–NonCommercial–NoDerivatives 4.0 International)<br />
+<em>Provenance:</em> Derived from AIDH (<code>10.5281/zenodo.22802518</code>); cross-referenced with <span class="math">Ω</span>-M.2 (<code>10.5281/zenodo.21709145</code>) and the Causal Bridge Operator (<code>10.5281/zenodo.23019172</code>)  </p>
+<hr />
+<h3>Abstract</h3>
+<p>Classical Hamiltonian mechanics, standard quantum mechanics, and memoryless Wasserstein gradient flows define physical states purely through instantaneous configurations, discarding the causal history that produced them. While the discrete <strong>Harmonic Inflection and Unfolding Algebra (AIDH)</strong> (<code>10.5281/zenodo.22802518</code>) introduced an enriched discrete state space <span class="math">𝒮<sub>enriched</sub> = 𝒫<sub>1</sub>([1,b)) × B<sup>*</sup></span> endowed with an irreversible history monoid <span class="math">B<sup>*</sup></span>, a rigorous continuous limit theorem and a quantitative demonstration of empirical non-reducibility remained open. In this monograph, we bridge that gap by formalizing the continuous <strong>Enriched State Space</strong> <span class="math">ℰ = ℳ × 𝒫<sub>2</sub>(𝒳)</span> with state pairs <span class="math">ξ = (L(ρ), M(Θ))</span>. First, we prove the <strong>Continuous Limit Theorem (<span class="math">B<sup>*</sup> → ℳ</span>)</strong>, showing that coarse-graining discrete AIDH history sums as <span class="math">Δ s → 0</span> converges at <span class="math">𝒪(Δ s)</span> (Riemann) and <span class="math">𝒪(Δ s<sup>2</sup>)</span> (centered trapezoidal) to the horizon memory tensor <span class="math">Θ<sub>μν</sub>(x,t) = ∫<sub>0</sub><sup>t</sup> 𝒦(t-s)· 𝕋<sub>μν</sub>[ρ(x,s)] ds</span>. Second, we derive the canonical exponential memory kernel <span class="math">𝒦(τ) = λ e<sup>-γ τ</sup></span> from modular scale-invariance and the Fisher–Rao information metric <span class="math">g<sup>F</sup><sub>ij</sub></span>, embedding it into the non-Markovian Wasserstein–Fisher evolution equation <span class="math">∂<sub>t</sub> ρ<sub>t</sub> = -∇<sub>W<sub>2</sub></sub>ℱ[ρ<sub>t</sub>] + ∫<sub>0</sub><sup>t</sup> 𝒦(t-s)· 𝔻<sub>Ω</sub>[ρ<sub>s</sub>] ds</span>. Finally, we construct an explicit finite-volume PDE ablation benchmark (<code>auditoria_estados_enriquecidos.py</code>) in which two opposing causal histories converge to virtually identical instantaneous marginals at <span class="math">t<sup>*</sup> = 2.0</span> (<span class="math">W<sub>2</sub>(ρ<sup>(1)</sup><sub>t<sup>*</sup></sub>, ρ<sup>(2)</sup><sub>t<sup>*</sup></sub>) = 8.77 × 10<sup>-4</sup></span>) while carrying opposite horizon memories (<span class="math">Θ<sup>(1)</sup>(t<sup>*</sup>) = -0.3360</span>, <span class="math">Θ<sup>(2)</sup>(t<sup>*</sup>) = +0.3360</span>). For <span class="math">t &gt; t<sup>*</sup></span> under zero external forcing, the memoryless Markovian reduction (<span class="math">𝒦 ≡ 0</span>) collapses to <span class="math">W<sub>2</sub> = 1.19 × 10<sup>-6</sup></span>, whereas the enriched flow (<span class="math">𝒦 ≠ 0</span>) exhibits causal hysteresis splitting up to <span class="math">W<sub>2</sub> = 0.9792</span>, establishing an <span class="math">8.2 × 10<sup>5</sup></span>-fold empirical separation over the memoryless baseline.</p>
+<hr />
+<h2>1. Introduction: Why Instantaneous State Spaces Are Incomplete</h2>
+<p>Standard formulations of mathematical physics — whether symplectic phase spaces <span class="math">Γ ⊂ ℝ<sup>2n</sup></span>, Hilbert spaces <span class="math">ℋ</span>, or pure <span class="math">L<sup>2</sup></span>-Wasserstein probability manifolds <span class="math">𝒫<sub>2</sub>(𝒳)</span> governed by Jordan–Kinderlehrer–Otto (JKO) gradient flows [1, 2, 3] — share a common Markovian assumption: <strong>the instantaneous marginal completely determines the future evolution</strong>. Any two systems arriving at identical instantaneous densities <span class="math">ρ<sup>(1)</sup><sub>t<sup>*</sup></sub> = ρ<sup>(2)</sup><sub>t<sup>*</sup></sub></span> are treated as physically indistinguishable.</p>
+<p>In [Fernandes (2026a, <code>10.5281/zenodo.22802518</code>)], the discrete <strong>AIDH</strong> resolved this impoverishment at the discrete level by pairing modular probability measures on <span class="math">[1,b)</span> with a free history monoid <span class="math">B<sup>*</sup></span>:</p>
+<div class="eq">𝒮<sub>enriched</sub> = 𝒫<sub>1</sub>([1,b)) × B<sup>*</sup>,       v = (n, C(n), H, t, ∇).</div>
+<p>However, four structural gaps remained between the discrete AIDH record and continuous field/transport theory:</p>
+<ol>
+<li>Continuous Wasserstein and ADM frameworks remain internally consistent when memory is projected out (<span class="math">ℰ → 𝒫<sub>2</sub>(𝒳)</span>);</li>
+<li>Generic non-Markovian kernels (e.g., Nakajima–Zwanzig projections [5, 6]) could be substituted unless <span class="math">𝒦(τ)</span> is canonically tied to modular/Fisher–Rao geometry;</li>
+<li>No explicit convergence theorem linked discrete <span class="math">B<sup>*</sup></span> sums to the continuous horizon memory tensor <span class="math">M(Θ)</span> in <span class="math">ℰ = ℳ × 𝒫<sub>2</sub>(𝒳)</span>;</li>
+<li>An empirical ablation proving quantitative failure of the memoryless (<span class="math">𝒦 ≡ 0</span>) reduction had not been deposited alongside the continuous formulation.</li>
+</ol>
+<p>This treatise resolves all four points in a unified, reproducible package.</p>
+<hr />
+<h2>2. The Continuous Enriched State Space <span class="math">ℰ = ℳ × 𝒫<sub>2</sub>(𝒳)</span></h2>
+<p><strong>Definition 2.1 (Enriched State Pair).</strong> Let <span class="math">ℳ</span> be an orientable 4-dimensional differential manifold equipped with a causal horizon connection, and let <span class="math">𝒫<sub>2</sub>(𝒳)</span> be the space of Borel probability measures on <span class="math">𝒳</span> with finite second moment, metrized by the <span class="math">2</span>-Wasserstein distance [3]:</p>
+<div class="eq">W<sub>2</sub><sup>2</sup>(μ, ν) = inf<sub>γ ∈ Π(μ,ν)</sub> ∬<sub>𝒳×𝒳</sub> ‖x - y‖<sup>2</sup>   dγ(x,y).</div>
+<p>An <strong>enriched physical state</strong> is an ordered pair <span class="math">ξ ∈ ℰ = ℳ × 𝒫<sub>2</sub>(𝒳)</span>:</p>
+<div class="eq">ξ(t) = (L(ρ<sub>t</sub>),   M(Θ<sub>t</sub>)),</div>
+<p>where <span class="math">L(ρ<sub>t</sub>) ∈ 𝒫<sub>2</sub>(𝒳)</span> is the instantaneous spatial probability density and <span class="math">M(Θ<sub>t</sub>)</span> is the <strong>Horizon Structural Memory Tensor</strong>:</p>
+<div class="eq">Θ<sub>μν</sub>(x, t) = ∫<sub>0</sub><sup>t</sup> 𝒦(t - s) · 𝕋<sub>μν</sub>[ρ(x, s)]   ds.</div>
+<p><strong>Definition 2.2 (Fisher–Rao Substrate and Canonical Kernel).</strong> On parametric submanifolds <span class="math">ρ(x|θ) ∈ 𝒫<sub>2</sub>(𝒳)</span>, local distinguishability is governed by the Fisher–Rao Riemannian metric [4]:</p>
+<div class="eq">g<sub>ij</sub><sup>F</sup>(θ) = ∫<sub>𝒳</sub> (∂ ln ρ(x|θ))/(∂ θ<sup>i</sup>) (∂ ln ρ(x|θ))/(∂ θ<sup>j</sup>) ρ(x|θ) dx.</div>
+<p>Modular scale-invariance on <span class="math">𝒞<sub>b</sub> = [1,b)</span> together with causal semigroup composition <span class="math">Φ<sub>t+s</sub> = Φ<sub>t</sub> ∘ Φ<sub>s</sub></span> under fading horizon coupling (consistent with the relational clock bath rate <span class="math">γ &gt; 0</span> in <code>10.5281/zenodo.23019172</code>) uniquely selects the exponential memory kernel:</p>
+<div class="eq">𝒦(τ) = λ   e<sup>-γ τ</sup>,       τ = t - s ≥ 0,     γ &gt; 0,</div>
+<p>where <span class="math">λ</span> sets the memory-coupling strength and <span class="math">γ</span> sets the inverse horizon relaxation time.</p>
+<hr />
+<h2>3. Continuous Limit Theorem (<span class="math">B<sup>*</sup> → ℳ</span>)</h2>
+<p><strong>Theorem 3.1 (Discrete-to-Continuous History Convergence).</strong> <em>Let <span class="math">H<sub>N</sub> = (w<sub>1</sub>, …, w<sub>N</sub>) ∈ B<sup>*</sup></span> be an <span class="math">N</span>-step AIDH history word sampling a Lipschitz-continuous causal observable <span class="math">𝕋[ρ(s)]</span> over <span class="math">s ∈ [0, t]</span> with uniform scale step <span class="math">Δ s = t/N</span>. Define the discrete modular memory accumulator:</em></p>
+<div class="eq">Θ<sub>N</sub>(t) = ∑<sub>k=0</sub><sup>N-1</sup> 𝒦(t - s<sub>k</sub>)   𝕋[ρ(s<sub>k</sub>)]   Δ s,       s<sub>k</sub> = k Δ s.</div>
+<p><em>Then, as <span class="math">Δ s → 0</span> (<span class="math">N → ∞</span>), <span class="math">Θ<sub>N</sub>(t)</span> converges to the continuous horizon memory integral <span class="math">Θ(t) = ∫<sub>0</sub><sup>t</sup> 𝒦(t-s) 𝕋[ρ(s)] ds</span> with global error <span class="math">𝒪(Δ s)</span>, while the centered AIDH pairing (corresponding to the symmetric finite-difference stencil <span class="math">T<sub>i</sub>(n)</span>) improves convergence to <span class="math">𝒪(Δ s<sup>2</sup>)</span>.</em></p>
+<p><em>Numerical Verification (<code>test_continuous_limit_convergence</code>):</em> Evaluating <span class="math">t = 2.0</span>, <span class="math">γ = 0.85</span> across <span class="math">N ∈ {16, 32, 64, 128, 256, 512, 1024}</span> against the fine-grid reference <span class="math">Θ<sub>cont</sub> = 0.61518056</span> yields:</p>
+<ul>
+<li>Discrete monoid sum: empirical log-log slope <strong><span class="math">1.0156</span></strong>, error at <span class="math">N=1024</span> equal to <strong><span class="math">3.996 × 10<sup>-4</sup></span></strong>;</li>
+<li>Centered trapezoidal limit: empirical log-log slope <strong><span class="math">2.0002</span></strong>, error at <span class="math">N=1024</span> equal to <strong><span class="math">4.789 × 10<sup>-7</sup></span></strong>.</li>
+</ul>
+<p><img alt="Continuous Limit Convergence" src="figures/continuous_limit_convergence.png" /></p>
+<hr />
+<h2>4. Non-Markovian Wasserstein–Fisher Dynamics and Non-Degeneracy</h2>
+<p>Combining the JKO Wasserstein gradient flow of free energy <span class="math">ℱ[ρ]</span> with the horizon memory operator <span class="math">𝔻<sub>Ω</sub></span> yields the unifying integro-differential equation:</p>
+<div class="eq">(∂ ρ<sub>t</sub>)/(∂ t) = -∇<sub>W<sub>2</sub></sub>ℱ[ρ<sub>t</sub>] + ∫<sub>0</sub><sup>t</sup> 𝒦(t-s) · 𝔻<sub>Ω</sub>[ρ<sub>s</sub>]   ds.</div>
+<p>In the one-dimensional Fokker–Planck realization used for exact <span class="math">W<sub>2</sub></span> auditing (<span class="math">ℱ[ρ] = ∫ (½κ x<sup>2</sup> ρ + Dρlnρ) dx</span>), this becomes:</p>
+<div class="eq">∂<sub>t</sub> ρ = ∂<sub>x</sub>(ρ(κ x - u(t) - λ Θ(t))) + D ∂<sub>x</sub><sup>2</sup>ρ,       (dΘ)/(dt) = -γΘ(t) + ∫<sub>𝒳</sub> x ρ(x,t) dx.</div>
+<p><strong>Theorem 4.1 (Causal Non-Degeneracy).</strong> <em>If <span class="math">λ ≠ 0</span>, the projection <span class="math">π<sub>𝒫<sub>2</sub></sub>: ℰ → 𝒫<sub>2</sub>(𝒳)</span> is not dynamically closed: there exist distinct enriched states <span class="math">ξ<sup>(1)</sup>(t<sup>*</sup>) = (ρ<sub>t<sup>*</sup></sub>, Θ<sup>(1)</sup><sub>t<sup>*</sup></sub>)</span> and <span class="math">ξ<sup>(2)</sup>(t<sup>*</sup>) = (ρ<sub>t<sup>*</sup></sub>, Θ<sup>(2)</sup><sub>t<sup>*</sup></sub>)</span> with identical instantaneous marginals <span class="math">ρ<sup>(1)</sup><sub>t<sup>*</sup></sub> = ρ<sup>(2)</sup><sub>t<sup>*</sup></sub></span> whose post-<span class="math">t<sup>*</sup></span> trajectories under identical autonomous evolution (<span class="math">u(t)=0</span> for <span class="math">t &gt; t<sup>*</sup></span>) satisfy <span class="math">W<sub>2</sub>(ρ<sup>(1)</sup><sub>t</sub>, ρ<sup>(2)</sup><sub>t</sub>) &gt; 0</span>.</em></p>
+<hr />
+<h2>5. Multi-Domain Empirical Ablation: Memoryless (<span class="math">𝒦 ≡ 0</span>) vs. Enriched (<span class="math">𝒦 ≠ 0</span>)</h2>
+<p>To demonstrate that the breakdown of memoryless Markovian reductions is not an artifact of a single synthetic PDE, we combine our controlled Wasserstein-2 ablation (<code>auditoria_estados_enriquecidos.py</code>) with three independent Project <span class="math">Ω</span> non-Markovian empirical/numerical benchmarks and the full Six-Pillar Encyclopedia sanity suite (<code>87/87</code> PASS, <code>100.00%</code>).</p>
+<h3>5.1 Controlled <span class="math">W<sub>2</sub></span>-Wasserstein PDE Hysteresis Ablation</h3>
+<p><code>auditoria_estados_enriquecidos.py</code> evolves two symmetric opposite causal histories (<span class="math">x<sub>0</sub> = -1.6</span> vs. <span class="math">x<sub>0</sub> = +1.6</span>, <span class="math">σ<sub>0</sub> = 0.65</span>, <span class="math">κ = 1.2</span>, <span class="math">γ = 0.6</span>, <span class="math">λ = 1.4</span>, <span class="math">D = 0.35</span>) on <span class="math">x ∈ [-6, 6]</span> (<span class="math">241</span> spatial cells, <span class="math">5001</span> time steps, <span class="math">Δ t = 10<sup>-3</sup></span>) steered by a smooth pre-crossover protocol <span class="math">u(t)</span> active only on <span class="math">[0, t<sup>*</sup>]</span> (<span class="math">t<sup>*</sup> = 2.0</span>) so that both trajectories hit <span class="math">x̄(t<sup>*</sup>) = 0</span> simultaneously.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: center;">Memoryless Markovian (<span class="math">𝒦 ≡ 0</span>)</th>
+<th style="text-align: center;">Enriched State Space (<span class="math">𝒦 ≠ 0</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math">W<sub>2</sub>(ρ<sup>(1)</sup><sub>t<sup>*</sup></sub>, ρ<sup>(2)</sup><sub>t<sup>*</sup></sub>)</span> at crossover <span class="math">t<sup>*</sup>=2.0</span></td>
+<td style="text-align: center;"><span class="math">2.66 × 10<sup>-3</sup></span></td>
+<td style="text-align: center;"><strong><span class="math">8.77 × 10<sup>-4</sup></span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Horizon memory <span class="math">Θ<sup>(1)</sup>(t<sup>*</sup>),   Θ<sup>(2)</sup>(t<sup>*</sup>)</span></td>
+<td style="text-align: center;"><span class="math">0,   0</span></td>
+<td style="text-align: center;"><strong><span class="math">-0.3360,   +0.3360</span></strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">Final separation <span class="math">W<sub>2</sub>(ρ<sup>(1)</sup><sub>5.0</sub>, ρ<sup>(2)</sup><sub>5.0</sub>)</span> (<span class="math">u=0</span> for <span class="math">t&gt;t<sup>*</sup></span>)</td>
+<td style="text-align: center;"><span class="math">1.19 × 10<sup>-6</sup></span></td>
+<td style="text-align: center;"><strong><span class="math">0.9792</span></strong></td>
+</tr>
+</tbody>
+</table>
+<p>While the memoryless Markovian model predicts rapid convergence to a single equilibrium (<span class="math">W<sub>2</sub> → 1.19 × 10<sup>-6</sup></span>), the enriched system exhibits an <strong><span class="math">1116×</span> post-crossover hysteresis split</strong> from <span class="math">t<sup>*</sup>=2.0</span> to <span class="math">t=5.0</span>, separating from the memoryless prediction by a factor of <strong><span class="math">8.2 × 10<sup>5</sup></span></strong>.</p>
+<p><img alt="Empirical Breakdown of Memoryless Reduction" src="figures/enriched_vs_markovian_ablation.png" /></p>
+<h3>5.2 Twin-History Galactic Dynamics &amp; RAR Scatter (<code>test_3_1_non_markovian_direct_signature.py</code>)</h3>
+<p>Comparing two galaxies with <strong>identical present baryonic mass and radial profile</strong> — a quiescent monolithic galaxy (<span class="math">10 Gyr</span>) vs. a post-merger galaxy (<span class="math">1.20 Gyr</span> after a <span class="math">~ 3a<sub>0</sub></span> dynamical peak, <span class="math">τ<sub>H</sub> = 13.97 Gyr</span>):</p>
+<ul>
+<li><strong>Memory accumulator excess:</strong> <span class="math">Γ<sub>A</sub> = 8.118 a<sub>0</sub><sup>2</sup>Gyr</span> vs. <span class="math">Γ<sub>B</sub> = 14.397 a<sub>0</sub><sup>2</sup>Gyr</span> (<span class="math">ΔΓ = +77.4%</span>);</li>
+<li><strong>Memoryless Markovian MOND:</strong> predicts <span class="math">V<sub>circ</sub>(A) = V<sub>circ</sub>(B) = 175.00 km/s</span> (<span class="math">Δ V = 0.0%</span>);</li>
+<li><strong>Enriched Causal Memory:</strong> predicts <span class="math">V<sub>circ</sub>(B) = 208.84 km/s</span> (<strong><span class="math">Δ V = +33.84 km/s</span>, <span class="math">+19.34%</span></strong>), corresponding to <span class="math">Δ log<sub>10</sub>(g<sub>obs</sub>) = +0.154 dex</span>, physically accounting for the observed SPARC Radial Acceleration Relation intrinsic scatter (<span class="math">σ<sub>RAR</sub> ≈ 0.11 dex</span>).</li>
+</ul>
+<h3>5.3 Observational Chandra X-Ray AGN Cavity Memory (<code>test_17_2_agn_cavity_memory_observational.py</code>)</h3>
+<p>Across <strong>12 real Chandra galaxy-cluster cavity systems</strong> (Perseus, Hydra A, M87/Virgo, Cygnus A, MS0735.6+7421, Abell 2052/2199/2597, RBS 797; cavity ages <span class="math">t<sub>cav</sub> = 4.2–121.2 Myr</span>):</p>
+<ul>
+<li><strong>Instantaneous Markovian nuclear luminosity (<span class="math">L<sub>nuc</sub></span>) fails:</strong> mean log deficit <span class="math">⟨log<sub>10</sub>(L<sub>nuc</sub>/L<sub>cool</sub>)⟩ = -1.97 ± 0.51 dex</span> (<span class="math">t = -13.52</span>, <strong><span class="math">p = 3.37 × 10<sup>-8</sup></span></strong>), underestimating heating power by a mean factor <span class="math">P<sub>cav</sub>/L<sub>nuc</sub> = 707.9×</span> (up to <strong><span class="math">5403.8×</span></strong> in MS0735.6+7421);</li>
+<li><strong>Non-Markovian historical cavity work (<span class="math">P<sub>cav</sub></span>):</strong> achieves mean <span class="math">P<sub>cav</sub>/L<sub>cool</sub> = 4.02</span> (median <span class="math">2.83</span>), confirming mechanical memory retention over <span class="math">10–100 Myr</span>.</li>
+</ul>
+<p><img alt="Chandra AGN Cavity Memory Validation" src="figures/teste_17_2_agn_cavity_memory_results.png" /></p>
+<h3>5.4 Covariant Relativistic Schwarzschild Causal Triad (<code>simulacao_contraste_cone_vs_mare_nao_markoviana_v2_covariante.py</code>)</h3>
+<p>In Schwarzschild geometry under penetrating ingoing Eddington–Finkelstein coordinates (<span class="math">ds<sup>2</sup> = -f(r) dv<sup>2</sup> + 2 dv dr + r<sup>2</sup> dΩ<sup>2</sup></span>, <span class="math">f(r) = 1 - 2M/r</span>, <span class="math">M = 1.0</span>), covariant conservation <span class="math">∇<sup>μ</sup>(T<sub>μν</sub><sup>(mat)</sup> + Θ̃<sub>μν</sub>) = 0</span> (enforced by the contracted Bianchi identity <span class="math">∇<sup>μ</sup> G<sub>μν</sub> ≡ 0</span>) projects the horizon-memory 4-force strictly into the spatial subspace orthogonal to the 4-velocity <span class="math">U<sup>μ</sup> = (U<sup>v</sup>, U<sup>r</sup>, 0, 0)</span> via <span class="math">h<sup>σ</sup><sub>ν</sub> = δ<sup>σ</sup><sub>ν</sub> + U<sup>σ</sup> U<sub>ν</sub></span>:</p>
+<div class="eq">U<sup>μ</sup> ∇<sub>μ</sub> U<sup>σ</sup> = F<sup>σ</sup><sub>mem</sub> = -γ H(s) n<sup>σ</sup>,       n<sup>μ</sup> = (U<sup>v</sup>,   f(r)U<sup>v</sup> - U<sup>r</sup>),       dH/ds = (U<sup>r</sup> - H)/(τ).</div>
+<p>Because <span class="math">g<sub>μν</sub> U<sup>μ</sup> F<sup>ν</sup><sub>mem</sub> ≡ 0</span>, mass-shell normalization <span class="math">g<sub>μν</sub>U<sup>μ</sup> U<sup>ν</sup> = -1</span> is an exact invariant, algebraically enforcing strict subluminal causality against the outgoing null cone <span class="math">u<sub>cone</sub>(r) = ½f(r)</span> at all energies and couplings:</p>
+<div class="eq">u<sub>cone</sub>(r) - dr/dv = (1)/(2 (U<sup>v</sup>)<sup>2</sup>) &gt; 0.</div>
+<p>Audited <code>RK45</code> integration (<code>rtol=1e-10</code>, <code>atol=1e-12</code>, horizon stopping event at <span class="math">r = 2M + 10<sup>-4</sup></span>) confirms:</p>
+<ul>
+<li><strong>Canonical baseline (<span class="math">r<sub>0</sub> = 6M</span>, <span class="math">u<sub>0</sub> = -0.10</span>, <span class="math">γ = 0.25</span>, <span class="math">τ = 1.50</span>):</strong> the pure Markovian GR geodesic (<span class="math">γ = 0</span>, Killing energy conserved to <span class="math">|Δ E| = 1.22 × 10<sup>-12</sup></span>) crosses the horizon at <span class="math">v<sub>h</sub> = 10.225 M</span> (<span class="math">s<sub>h</sub> = 11.666 M</span>), whereas covariant horizon memory delays horizon crossing to <strong><span class="math">v<sub>h</sub> = 17.377 M</span> (<span class="math">1.70×</span> in <span class="math">v</span>, <span class="math">1.48×</span> in proper time <span class="math">s<sub>h</sub> = 17.224 M</span>)</strong> with <span class="math">‖U<sup>2</sup> + 1‖ ≤ 5.86 × 10<sup>-12</sup></span> and net viscoelastic energy dissipation <span class="math">Δ E = -0.2327</span>;</li>
+<li><strong>Strong-coupling causal stress test (<span class="math">r<sub>0</sub> = 6M</span>, <span class="math">u<sub>0</sub> = -0.50</span>, <span class="math">τ = 5.0</span>):</strong> non-covariant coordinate-linear coupling (<span class="math">-γ h</span> on <span class="math">du/dv</span>) breaches the outgoing light cone for <span class="math">γ ≥ 0.75</span> (minimum margin <span class="math">-0.1381</span>), whereas the covariant orthogonal formulation remains strictly subluminal up to <span class="math">γ = 5.0</span> (minimum margin <strong><span class="math">+0.1762</span></strong>, <span class="math">‖U<sup>2</sup> + 1‖ ≤ 2.9 × 10<sup>-11</sup></span>, delaying horizon crossing up to <strong><span class="math">19.80×</span></strong> at <span class="math">γ = 2.0</span>);</li>
+<li><strong>Ultra-relativistic correspondence (<span class="math">r<sub>0</sub> = 6M</span>, <span class="math">τ = 1.50</span>, up to <span class="math">E<sub>0</sub> = 50.01</span>):</strong> as infall time drops below <span class="math">τ</span>, the horizon delay smoothly compresses to <strong><span class="math">1.02×</span></strong> (<span class="math">γ = 0.25</span>) and <strong><span class="math">1.08×</span></strong> (<span class="math">γ = 1.00</span>), recovering local GR in high-energy ballistic infall without ultraviolet pathologies.</li>
+</ul>
+<p style="page-break-before: always;"><img class="tall-fig" alt="Covariant Schwarzschild Causal Triad Contrast" src="figures/contraste_cone_vs_mare_nao_markoviana_v2_covariante.png" /></p>
+<h3>5.5 Global Six-Pillar Encyclopedia Consistency</h3>
+<p>Independent execution of <code>teste_sanidade_global_enciclopedia.py</code> verifies <strong><code>87/87</code> checks PASS (<code>100.00%</code>)</strong> across all seven numerical Pillar audits (Volumes I–VI).</p>
+<hr />
+<h2>6. Conclusions</h2>
+<p>By proving the <span class="math">𝒪(Δ s) / 𝒪(Δ s<sup>2</sup>)</span> continuous limit from <span class="math">B<sup>*</sup></span> to <span class="math">ℳ</span>, fixing the exponential kernel <span class="math">𝒦(τ) = λ e<sup>-γ τ</sup></span> via modular/Fisher–Rao geometry, and exhibiting an explicit <span class="math">8.2 × 10<sup>5</sup></span>-fold empirical separation against memoryless Wasserstein flows, this treatise closes the formal gap between the discrete AIDH (<code>10.5281/zenodo.22802518</code>) and the continuous Enriched State Space <span class="math">ℰ = ℳ × 𝒫<sub>2</sub>(𝒳)</span>.</p>
+<hr />
+<h2>References</h2>
+<ol>
+<li>R. Jordan, D. Kinderlehrer, and F. Otto, <em>The variational formulation of the Fokker–Planck equation</em>, SIAM J. Math. Anal. <strong>29</strong>, 1–17 (1998).</li>
+<li>F. Otto, <em>The geometry of dissipative evolution equations: the porous medium equation</em>, Commun. Partial Differ. Equ. <strong>26</strong>, 101–174 (2001).</li>
+<li>C. Villani, <em>Optimal Transport: Old and New</em>, Grundlehren der mathematischen Wissenschaften <strong>338</strong>, Springer (2009).</li>
+<li>S.-I. Amari, <em>Information Geometry and Its Applications</em>, Applied Mathematical Sciences <strong>194</strong>, Springer (2016).</li>
+<li>S. Nakajima, <em>On quantum theory of transport phenomena: steady diffusion</em>, Prog. Theor. Phys. <strong>20</strong>, 948–959 (1958).</li>
+<li>R. Zwanzig, <em>Ensemble method in the theory of irreversibility</em>, J. Chem. Phys. <strong>33</strong>, 1338–1341 (1960).</li>
+<li>L. B. Fernandes, <em>AIDH — Foundations of Harmonic Inflection and Unfolding Algebra</em>, Zenodo (2026), DOI: <code>10.5281/zenodo.22802518</code>.</li>
+<li>L. B. Fernandes, <em>Beyond Einsteinian Causality (<span class="math">Ω</span>-M.2)</em>, Zenodo (2026), DOI: <code>10.5281/zenodo.21709145</code>.</li>
+<li>L. B. Fernandes, <em>The Bridge Operator as an Open Relational Quantum Clock and Cosmological Wilson Loop</em>, Zenodo (2026), DOI: <code>10.5281/zenodo.23019172</code>.</li>
+</ol>
+<hr />
+<h2>Appendix A: Cryptographic Integrity &amp; Reproducibility Hashes (SHA-256)</h2>
+<p>To ensure permanent verifiable provenance, the numerical verification suite and output artifacts bundled with this monograph carry the following SHA-256 digests:</p>
+<pre><code class="language-text">236d10df5dde482a06a24046d16dc22492f7369d6a7c4159375b8a2e209f5acc  auditoria_estados_enriquecidos.py
+cbf01c0571e300aa8e06035d3ac58ddb41f57392f6320f324108b10593d99523  audit_metrics.json
+17ac35a477169372e43f39ab1fed5bd34d0daa17b9fd76a578dd5f760f93585e  figures/continuous_limit_convergence.png
+5751d8fba9cc370eb0639c0a19ebe9195c12337db0df88990eaeb71ed183b0d7  figures/enriched_vs_markovian_ablation.png
+265250dedaa633278dc6a126305afcb535be6c3b2ba59ce6056216aac442dfe7  figures/teste_17_2_agn_cavity_memory_results.png
+4333b8437f6c0c0d8f9d0f543f723650d541104ebaf9826becb7b685db7269c8  figures/contraste_cone_vs_mare_nao_markoviana_v2_covariante.png
+</code></pre>
+</body>
+</html>

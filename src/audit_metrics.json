@@ -1,0 +1,20 @@
+{
+  "continuous_limit": {
+    "exact_theta": 0.6151805644881299,
+    "min_error_riemann": 0.00039955919344403235,
+    "min_error_trapezoid": 4.788829228719038e-07,
+    "order_riemann": 1.0156414923013526,
+    "order_trapezoid": 2.0001795850094575
+  },
+  "ablation": {
+    "t_star": 2.0,
+    "w2_enriched_at_t_star": 0.0008768412508827966,
+    "w2_markov_at_t_star": 0.0026620953597329133,
+    "theta1_at_t_star": -0.3360456596379956,
+    "theta2_at_t_star": 0.3360456596379956,
+    "max_w2_enriched_post_t_star": 0.9791946573287302,
+    "max_w2_markov_post_t_star": 0.0026620953597329133,
+    "w2_enriched_final": 0.9791946573287302,
+    "w2_markov_final": 1.1883772225973673e-06
+  }
+}

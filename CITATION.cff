@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+title: "Enriched State Spaces with Horizon Memory: Continuous Limit of Non-Markovian Causal Semigroups, Wasserstein-Fisher Flows, and Empirical Breakdown of Memoryless Reductions"
+message: "If you use this monograph or verification software, please cite the preferred monograph entry below."
+type: software
+version: "2.0.0"
+date-released: "2026-12-03"
+doi: "10.5281/zenodo.24798749"
+repository-code: "https://github.com/magnum013/omega-enriched-state-spaces"
+authors:
+  - family-names: Fernandes
+    given-names: Luan Borges
+    email: somos.omega12@gmail.com
+    affiliation: "Project Omega / Ocean Systems Research Division, Guarulhos, SP, Brazil"
+license: CC-BY-NC-ND-4.0
+keywords:
+  - Enriched State Spaces
+  - Horizon Memory
+  - Non-Markovian Dynamics
+  - Wasserstein Optimal Transport
+  - Fisher-Rao Information Metric
+  - Causal Semigroups
+  - Schwarzschild Covariant Projection
+  - AIDH
+  - Project Omega
+preferred-citation:
+  type: report
+  title: "Enriched State Spaces with Horizon Memory: Continuous Limit of Non-Markovian Causal Semigroups, Wasserstein-Fisher Flows, and Empirical Breakdown of Memoryless Reductions"
+  authors:
+    - family-names: Fernandes
+      given-names: Luan Borges
+      affiliation: "Project Omega / Ocean Systems Research Division, Guarulhos, SP, Brazil"
+  year: 2026
+  doi: "10.5281/zenodo.24798749"
+references:
+  - type: article
+    title: "AIDH — Foundations of Harmonic Inflection and Unfolding Algebra"
+    authors:
+      - family-names: Fernandes
+        given-names: Luan Borges
+    doi: "10.5281/zenodo.22802518"
+  - type: article
+    title: "Beyond Einsteinian Causality (Omega-M.2)"
+    authors:
+      - family-names: Fernandes
+        given-names: Luan Borges
+    doi: "10.5281/zenodo.21709145"
+  - type: article
+    title: "The Bridge Operator as an Open Relational Quantum Clock and Cosmological Wilson Loop"
+    authors:
+      - family-names: Fernandes
+        given-names: Luan Borges
+    doi: "10.5281/zenodo.23019172"
