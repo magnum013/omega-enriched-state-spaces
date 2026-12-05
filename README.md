@@ -6,7 +6,7 @@
 [![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC%20BY--NC--ND%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
 **Author:** Luan Borges Fernandes — *Ocean Systems Research Division / Projeto Ômega* (Guarulhos, SP, Brazil)  
-**Canonical Monograph (Zenodo v2.0):** [`10.5281/zenodo.24798749`](https://doi.org/10.5281/zenodo.24798749)  
+**Primary Monograph (Zenodo v2.0):** [`10.5281/zenodo.24798749`](https://doi.org/10.5281/zenodo.24798749)  
 **Discrete Provenance (AIDH):** [`10.5281/zenodo.22802518`](https://doi.org/10.5281/zenodo.22802518) · **$\Omega$-M.2:** [`10.5281/zenodo.21709145`](https://doi.org/10.5281/zenodo.21709145) · **Causal Bridge Clock:** [`10.5281/zenodo.23019172`](https://doi.org/10.5281/zenodo.23019172)
 
 ---
