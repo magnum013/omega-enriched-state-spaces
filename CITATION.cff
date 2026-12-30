@@ -50,3 +50,9 @@ references:
       - family-names: Fernandes
         given-names: Luan Borges
     doi: "10.5281/zenodo.23019172"
+  - type: software
+    title: "Projeto Omega — Non-Markovian GKSL Quantum Feedback Kernel v2: Circular W1(S^1), Spohn NESS Entropy Production, AIDH Closed Scar Rule, and GPU L4 Scaling Benchmarks"
+    authors:
+      - family-names: Fernandes
+        given-names: Luan Borges
+    doi: "10.5281/zenodo.25777842"

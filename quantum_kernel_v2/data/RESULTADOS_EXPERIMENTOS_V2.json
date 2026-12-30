@@ -1,0 +1,173 @@
+{
+  "prereg_sha256": "bd035e1792f11a24a450a2be86f45ded63b565b31ee26763a7a59ad2885b5d6b",
+  "multishock_summary": [
+    {
+      "M": 7,
+      "tipo": "PRIMO",
+      "shocks": [
+        [
+          17.96,
+          3
+        ],
+        [
+          43.63,
+          1
+        ],
+        [
+          65.6,
+          3
+        ],
+        [
+          91.35,
+          5
+        ]
+      ],
+      "mean_t_rec_kernel": 1.105000000000925,
+      "mean_t_rec_markov_temp": 1.3650000000000029,
+      "mean_t_rec_markov_const": 1.2450000000000019,
+      "gain_pct_vs_temp": 19.04761904755145,
+      "gain_pct_vs_const": 11.24497991960455,
+      "sigma_T": 20.095135650530963
+    },
+    {
+      "M": 11,
+      "tipo": "PRIMO",
+      "shocks": [
+        [
+          18.16,
+          6
+        ],
+        [
+          41.73,
+          3
+        ],
+        [
+          67.13,
+          10
+        ],
+        [
+          88.25,
+          1
+        ]
+      ],
+      "mean_t_rec_kernel": 2.2625000000008466,
+      "mean_t_rec_markov_temp": 2.882500000000002,
+      "mean_t_rec_markov_const": 2.702500000000004,
+      "gain_pct_vs_temp": 21.509106678201388,
+      "gain_pct_vs_const": 16.28122109155067,
+      "sigma_T": 20.896343602758495
+    },
+    {
+      "M": 12,
+      "tipo": "12k",
+      "shocks": [
+        [
+          17.74,
+          9
+        ],
+        [
+          43.43,
+          6
+        ],
+        [
+          64.07,
+          9
+        ],
+        [
+          89.98,
+          6
+        ]
+      ],
+      "mean_t_rec_kernel": 2.655000000000957,
+      "mean_t_rec_markov_temp": 3.405000000000004,
+      "mean_t_rec_markov_const": 3.185000000000003,
+      "gain_pct_vs_temp": 22.026431718033663,
+      "gain_pct_vs_const": 16.64050235475811,
+      "sigma_T": 21.0428642292205
+    },
+    {
+      "M": 13,
+      "tipo": "PRIMO",
+      "shocks": [
+        [
+          18.41,
+          6
+        ],
+        [
+          40.07,
+          11
+        ],
+        [
+          67.14,
+          2
+        ],
+        [
+          90.53,
+          11
+        ]
+      ],
+      "mean_t_rec_kernel": 3.062500000000611,
+      "mean_t_rec_markov_temp": 3.9425,
+      "mean_t_rec_markov_const": 3.6825,
+      "gain_pct_vs_temp": 22.320862396940743,
+      "gain_pct_vs_const": 16.836388323133445,
+      "sigma_T": 21.215918447268894
+    },
+    {
+      "M": 17,
+      "tipo": "PRIMO",
+      "shocks": [
+        [
+          17.5,
+          6
+        ],
+        [
+          43.11,
+          0
+        ],
+        [
+          65.5,
+          6
+        ],
+        [
+          90.26,
+          10
+        ]
+      ],
+      "mean_t_rec_kernel": 4.977500000000707,
+      "mean_t_rec_markov_temp": 6.507499999999999,
+      "mean_t_rec_markov_const": 6.127499999999997,
+      "gain_pct_vs_temp": 23.51133307720772,
+      "gain_pct_vs_const": 18.76784985718956,
+      "sigma_T": 21.75382186212218
+    },
+    {
+      "M": 24,
+      "tipo": "12k",
+      "shocks": [
+        [
+          18.09,
+          9
+        ],
+        [
+          41.17,
+          15
+        ],
+        [
+          67.29,
+          3
+        ],
+        [
+          89.01,
+          9
+        ]
+      ],
+      "mean_t_rec_kernel": 9.910000000000274,
+      "mean_t_rec_markov_temp": 12.749999999999996,
+      "mean_t_rec_markov_const": 11.939999999999996,
+      "gain_pct_vs_temp": 22.2745098039194,
+      "gain_pct_vs_const": 17.001675041873728,
+      "sigma_T": 22.374749184613616
+    }
+  ]
+}

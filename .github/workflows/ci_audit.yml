@@ -29,3 +29,12 @@ jobs:
 
       - name: Run Covariant Schwarzschild Triad Audit (v2)
         run: python src/simulacao_contraste_cone_vs_mare_nao_markoviana_v2_covariante.py
+
+      - name: Run Non-Markovian Quantum Kernel v2 Audit (DOI #17)
+        run: python quantum_kernel_v2/src/kernel_omega_gksl_repulsao_anel_v2.py
+
+      - name: Run AIDH Closed Scar Rule Unit Tests (DOI #17)
+        run: python quantum_kernel_v2/src/verificacao_aidh_delta_qr.py
+
+      - name: Run Isolated U(1) Peierls Holonomy Check (DOI #17)
+        run: python quantum_kernel_v2/src/braco_peierls_holonomia_u1.py

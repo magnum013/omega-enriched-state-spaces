@@ -1,0 +1,136 @@
+{
+  "protocol": "OMEGA_KERNEL_V2_MULTISHOCK_UNIVERSALITY_OOS",
+  "frozen_before_execution": true,
+  "seed": 20261229,
+  "ring_sizes": [
+    7,
+    11,
+    12,
+    13,
+    17,
+    24
+  ],
+  "candidate_fixed_params": {
+    "alpha": 3.0,
+    "lambda": 0.25,
+    "J": 0.8,
+    "affinity_A": 0.4,
+    "gamma_0": 1.0,
+    "potential_law": "log",
+    "peierls_gain": 0.0,
+    "coherent_tick_edge": false
+  },
+  "metric": "circular_W1_S1 <= 0.05 mean recovery time across 4 surprise shocks at equal total Sigma_T",
+  "T_total": 115.0,
+  "dt": 0.02,
+  "shocks_by_M": {
+    "7": [
+      [
+        17.96,
+        3
+      ],
+      [
+        43.63,
+        1
+      ],
+      [
+        65.6,
+        3
+      ],
+      [
+        91.35,
+        5
+      ]
+    ],
+    "11": [
+      [
+        18.16,
+        6
+      ],
+      [
+        41.73,
+        3
+      ],
+      [
+        67.13,
+        10
+      ],
+      [
+        88.25,
+        1
+      ]
+    ],
+    "12": [
+      [
+        17.74,
+        9
+      ],
+      [
+        43.43,
+        6
+      ],
+      [
+        64.07,
+        9
+      ],
+      [
+        89.98,
+        6
+      ]
+    ],
+    "13": [
+      [
+        18.41,
+        6
+      ],
+      [
+        40.07,
+        11
+      ],
+      [
+        67.14,
+        2
+      ],
+      [
+        90.53,
+        11
+      ]
+    ],
+    "17": [
+      [
+        17.5,
+        6
+      ],
+      [
+        43.11,
+        0
+      ],
+      [
+        65.5,
+        6
+      ],
+      [
+        90.26,
+        10
+      ]
+    ],
+    "24": [
+      [
+        18.09,
+        9
+      ],
+      [
+        41.17,
+        15
+      ],
+      [
+        67.29,
+        3
+      ],
+      [
+        89.01,
+        9
+      ]
+    ]
+  }
+}
